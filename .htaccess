@@ -1,0 +1,19 @@
+# IONROOK — Apache config (ignored by Vercel; used if hosted on Apache/LiteSpeed e.g. Hostinger)
+
+# Prevent directory browsing
+Options -Indexes
+
+# Custom 404 page
+ErrorDocument 404 /404.html
+
+# Block access to config/meta files (json, logs, markdown)
+<FilesMatch "\.(json|log|md)$">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
+
+# Block access to hidden files (except .htaccess itself)
+<FilesMatch "^\.(?!htaccess)">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
